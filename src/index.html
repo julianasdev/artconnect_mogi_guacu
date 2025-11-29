@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ArtConnect Mogi Guaçu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Importa Roboto Bold -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #357ABD;
+      --accent: #F5A623;
+      --text: #fff;
+    }
+    body, * {
+      font-family: 'Roboto', Arial, sans-serif !important;
+      font-weight: bold !important;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: rgba(40,90,140,0.95);
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      min-width: 300px;
+    }
+    .login-title {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    label { display: block; margin-top: 1rem; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 0.6rem; border-radius: 4px; border: none; margin-top: 0.3rem;
+    }
+    .login-btn {
+      background: var(--accent); color: var(--bg); border: none; padding: 0.7rem 1.5rem;
+      border-radius: 4px; margin-top: 1.5rem; cursor: pointer; width: 100%;
+    }
+    .error-msg {
+      color: #ffbaba; background: #d8000c; padding: .5em 1em; border-radius: 4px; margin-top: 1em; text-align: center;
+    }
+    header {
+      background: var(--accent); color: var(--bg); padding: 1rem; text-align: center; font-size: 1.5rem; letter-spacing: 2px;
+      position: relative;
+    }
+    .logout-btn {
+      position: absolute;
+      right: 1.5rem;
+      top: 1rem;
+      background: var(--bg);
+      color: var(--accent);
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .logout-btn:hover {
+      background: #285a8c;
+      color: #fff;
+    }
+    nav { display: flex; justify-content: center; gap: 2rem; background: #285a8c; padding: 0.5rem 0; }
+    nav button { background: none; border: none; color: var(--text); font-size: 1rem; cursor: pointer; padding: 0.5rem 1rem; border-radius: 4px; transition: background .2s; }
+    nav button.active, nav button:hover { background: var(--accent); color: var(--bg); }
+    main { max-width: 800px; margin: 2rem auto; background: rgba(40,90,140,0.9); border-radius: 8px; padding: 2rem; min-height: 400px; }
+    h2 { color: var(--accent); }
+    .event, .artist, .admin-item { background: #285a8c; margin-bottom: 1rem; padding: 1rem; border-radius: 6px; }
+    input, textarea, select { width: 100%; padding: 0.5rem; border-radius: 4px; border: none; margin-top: 0.3rem; }
+    input[type="submit"], .btn { background: var(--accent); color: var(--bg); border: none; padding: 0.7rem 1.5rem; border-radius: 4px; margin-top: 1rem; cursor: pointer;}
+    .btn-small { padding: 0.3rem 0.7rem; font-size:.9em;}
+    @media (max-width:600px) {
+      main { padding:1rem;}
+      .login-box{min-width:auto;}
+      .logout-btn{right:.5rem;}
+    }
+    .filtro-tipo-label { margin-bottom:.5em;}
+    .filtro-tipo-select { width:auto; display:inline-block;}
+  </style>
+</head>
+<body>
+<div id="loginScreen" class="login-container">
+  <form class="login-box" id="loginForm" autocomplete="off">
+    <div class="login-title">ArtConnect Mogi Guaçu</div>
+    <label>Usuário:
+      <input type="text" name="user" required autocomplete="off">
+    </label>
+    <label>Senha:
+      <input type="password" name="pass" required autocomplete="off">
+    </label>
+    <button class="login-btn" type="submit">Entrar</button>
+    <div id="loginError" class="error-msg" style="display:none;">Usuário ou senha inválidos.</div>
+  </form>
+</div>
+<div id="app" style="display:none;">
+  <header>
+    ArtConnect Mogi Guaçu
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </header>
+  <nav>
+    <button id="nav-dashboard" class="active">Divulgação de Eventos</button>
+    <button id="nav-cadastro">Cadastro de Artista</button>
+    <button id="nav-listagem">Listagem de Artistas</button>
+    <button id="nav-admin">Área Administrativa</button>
+  </nav>
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <h2>Principais Eventos</h2>
+      <div class="event">
+        <strong>Festival de Música Local</strong><br>
+        Data: 20/07/2024<br>
+        Local: Praça Central<br>
+        Descrição: Apresentação de bandas e músicos da cidade.
+      </div>
+      <div class="event">
+        <strong>Exposição de Artes Visuais</strong><br>
+        Data: 05/08/2024<br>
+        Local: Centro Cultural<br>
+        Descrição: Obras de artistas plásticos e fotógrafos locais.
+      </div>
+      <div class="event">
+        <strong>Feira de Artesanato</strong><br>
+        Data: 15/08/2024<br>
+        Local: Parque dos Ingás<br>
+        Descrição: Artesanato, comidas típicas e apresentações culturais.
+      </div>
+    </section>
+    <!-- Cadastro -->
+    <section id="cadastro" style="display:none;">
+      <h2>Cadastro de Artista</h2>
+      <form id="artistForm">
+        <label>Nome do Artista:
+          <input type="text" name="nome" required>
+        </label>
+        <label>Tipo de Arte:
+          <select name="tipo" required id="tipoArteSelect">
+            <option value="">Selecione...</option>
+            <option value="Música">Música</option>
+            <option value="Pintura">Pintura</option>
+            <option value="Dança">Dança</option>
+            <option value="Teatro">Teatro</option>
+            <option value="Fotografia">Fotografia</option>
+            <option value="Escultura">Escultura</option>
+            <option value="Artesanato">Artesanato</option>
+            <option value="Literatura">Literatura</option>
+          </select>
+        </label>
+        <label>Descrição do Trabalho:
+          <textarea name="descricao" rows="3" required></textarea>
+        </label>
+        <label>Link para Portfólio (opcional):
+          <input type="url" name="portfolio">
+        </label>
+        <input type="submit" value="Cadastrar Artista">
+      </form>
+    </section>
+    <!-- Listagem -->
+    <section id="listagem" style="display:none;">
+      <h2>Listagem de Artistas</h2>
+      <label class="filtro-tipo-label">
+        Filtrar por tipo:
+        <select id="filtroTipo" class="filtro-tipo-select">
+          <option value="">Todos</option>
+          <option value="Música">Música</option>
+          <option value="Pintura">Pintura</option>
+          <option value="Dança">Dança</option>
+          <option value="Teatro">Teatro</option>
+          <option value="Fotografia">Fotografia</option>
+          <option value="Escultura">Escultura</option>
+          <option value="Artesanato">Artesanato</option>
+          <option value="Literatura">Literatura</option>
+        </select>
+      </label>
+      <div id="artistList"></div>
+    </section>
+    <!-- Admin -->
+    <section id="admin" style="display:none;">
+      <h2>Área Administrativa</h2>
+      <p>Aqui você pode aprovar ou remover cadastros de artistas.</p>
+      <div id="adminList"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Login Simples
+const loginScreen = document.getElementById('loginScreen');
+const app = document.getElementById('app');
+const loginForm = document.getElementById('loginForm');
+const loginError = document.getElementById('loginError');
+let artists = [];
+
+function resetApp() {
+  artists = [];
+  renderArtists();
+  renderAdmin();
+}
+
+loginForm.onsubmit = function(e) {
+  e.preventDefault();
+  loginScreen.style.display = 'none';
+  app.style.display = '';
+};
+
+document.getElementById('logoutBtn').onclick = function() {
+  app.style.display = 'none';
+  loginScreen.style.display = '';
+  resetApp();
+};
+
+// SPA Navigation
+const sections = {
+  dashboard : document.getElementById('dashboard'),
+  cadastro : document.getElementById('cadastro'),
+  listagem : document.getElementById('listagem'),
+  admin : document.getElementById('admin')
+};
+const navs = {
+  dashboard : document.getElementById('nav-dashboard'),
+  cadastro : document.getElementById('nav-cadastro'),
+  listagem : document.getElementById('nav-listagem'),
+  admin : document.getElementById('nav-admin')
+};
+function showSection(sec) {
+  for (let s in sections) sections[s].style.display = 'none';
+  for (let n in navs) navs[n].classList.remove('active');
+  sections[sec].style.display = '';
+  navs[sec].classList.add('active');
+}
+navs.dashboard.onclick = () => showSection('dashboard');
+navs.cadastro.onclick = () => showSection('cadastro');
+navs.listagem.onclick = () => { showSection('listagem'); renderArtists(); };
+navs.admin.onclick = () => { showSection('admin'); renderAdmin(); };
+
+// Cadastro de Artistas
+const artistForm = document.getElementById('artistForm');
+const artistList = document.getElementById('artistList');
+const filtroTipo = document.getElementById('filtroTipo');
+
+artistForm.onsubmit = function(e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(artistForm));
+  data.status = 'pendente';
+  artists.push(data);
+  artistForm.reset();
+};
+
+function renderArtists() {
+  if (!artistList) return;
+  
+  // Filtro por tipo
+  const tipoSelecionado = filtroTipo ? filtroTipo.value : "";
+  
+  let filtrados = artists;
+  
+  if (tipoSelecionado) {
+    filtrados = artists.filter(a => a.tipo === tipoSelecionado);
+  }
+
+  if (!filtrados.length) {
+    artistList.innerHTML = '<em>Nenhum artista cadastrado.</em>';
+    return;
+  }
+  
+  artistList.innerHTML = '<h3>Artistas Cadastrados</h3>' + filtrados.map((a,i) => `
+   <div class="artist">
+     <strong>${a.nome}</strong> (${a.tipo})<br>
+     ${a.descricao}<br>
+     ${a.portfolio ? `<a href="${a.portfolio}" target="_blank" style="color:#F5A623;">Portfólio</a><br>` : ''}
+     Status: ${a.status}
+   </div>`).join('');
+}
+
+if (filtroTipo) filtroTipo.onchange = renderArtists;
+
+function renderAdmin() {
+  const adminList = document.getElementById('adminList');
+  
+  if (!artists.length) return adminList.innerHTML = '<em>Nenhum artista cadastrado.</em>';
+  
+  adminList.innerHTML = artists.map((a,i) => `
+   <div class="admin-item">
+     <strong>${a.nome}</strong> (${a.tipo})<br>${a.descricao}<br>
+     Status atual: <b>${a.status}</b><br>
+     ${a.status === 'pendente' ? `<button class="btn btn-small" onclick="approveArtist(${i})">Aprovar</button>` : ''}
+     <button class="btn btn-small" onclick="removeArtist(${i})">Remover</button>
+   </div>`).join('');
+}
+window.approveArtist = function(i) {
+  artists[i].status = 'aprovado';
+  renderAdmin();
+  renderArtists();
+};
+window.removeArtist = function(i) {
+  artists.splice(i,1);
+  renderAdmin();
+  renderArtists();
+};
+
+// Inicialização da listagem ao abrir a tela
+showSection('dashboard');
+</script>
+</body>
+</html>
